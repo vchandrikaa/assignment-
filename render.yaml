@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: linkedin-profile-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: HEADLESS
+        value: "true"
+      - key: API_KEY
+        generateValue: true
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: "20"
+      - key: LINKEDIN_EMAIL
+        sync: false
+      - key: LINKEDIN_PASSWORD
+        sync: false
